@@ -74,6 +74,7 @@ dependencies {
 
 	compileOnly "org.jetbrains.kotlin:kotlin-stdlib:${project.kotlin_version}"
 
+	productionRuntimeMods "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 	productionRuntimeMods "maven.modrinth:essential:${project.essential_modrinth_version}"
 	productionRuntimeMods "maven.modrinth:flashback:${project.flashback_version}"
 	productionRuntimeMods "maven.modrinth:modmenu:${project.modmenu_version}"
@@ -96,7 +97,7 @@ tasks.register("runProdClient", ClientProductionRunTask) {
 
 publishMods {
 	file = tasks.jar.archiveFile
-	changelog = "Added compatibility for Flashback 0.39.5+ and support for 1.21–26.3"
+	changelog = "Updated to 26.4"
 	type = STABLE
 	modLoaders.add("fabric")
 
@@ -104,10 +105,7 @@ publishMods {
 		projectId = "oX1Md8vI"
 		accessToken = providers.environmentVariable("MODRINTH_TOKEN")
 		requires("fabric-api", "flashback", "essential")
-		minecraftVersionRange {
-			start = "26.2"
-			end = "26.3"
-		}
+		minecraftVersions.add("26.4")
 	}
 
 	curseforge {
@@ -116,10 +114,7 @@ publishMods {
 		clientRequired = true
 		serverRequired = false
 		requires("fabric-api", "essential-mod")
-		minecraftVersionRange {
-			start = "26.2"
-			end = "26.3"
-		}
+		minecraftVersions.add("26.4")
 	}
 }
 

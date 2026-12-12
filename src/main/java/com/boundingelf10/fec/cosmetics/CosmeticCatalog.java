@@ -118,7 +118,7 @@ public final class CosmeticCatalog {
 
 			if (!cosmetics.isEmpty()) {
 				status = Status.READY;
-			} else if (!connection.isAuthenticated()) {
+			} else if (!connection.isOpen()) {
 				status = Status.NOT_CONNECTED;
 			} else {
 				status = Status.LOADING;
