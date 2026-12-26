@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 public final class TimelineBar {
-	private static final float OPEN_ENDED = Integer.MAX_VALUE / 2.0F;
+	public static final float OPEN_ENDED = Integer.MAX_VALUE / 2.0F;
 
 	private float spanTicks = -1.0F;
 
