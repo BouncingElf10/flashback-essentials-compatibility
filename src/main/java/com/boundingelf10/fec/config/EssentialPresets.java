@@ -10,6 +10,7 @@ import gg.essential.mod.cosmetics.CosmeticSlot;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -77,11 +78,20 @@ public final class EssentialPresets {
 				}
 			} catch (Exception e) {
 				FlashbackEssentialsCompatibilityClient.LOGGER.error("Failed to read {}", path, e);
+				backup(path);
 			}
 		}
 
 		data = new Data();
 		return data;
+	}
+
+	private static void backup(Path path) {
+		try {
+			Files.move(path, path.resolveSibling(path.getFileName() + ".bak"), StandardCopyOption.REPLACE_EXISTING);
+		} catch (IOException e) {
+			FlashbackEssentialsCompatibilityClient.LOGGER.error("Failed to back up {}", path, e);
+		}
 	}
 
 	private static void save() {

@@ -96,7 +96,7 @@ tasks.register("runProdClient", ClientProductionRunTask) {
 
 publishMods {
 	file = tasks.remapJar.archiveFile
-	changelog = "Added compatibility for Flashback 0.39.5+ and support for 1.21–26.3"
+	changelog = "fixed crash with Essential 1.5.3, fixed emotes flickering in exports, fixed export range getting set to about a billion ticks, fixed emote edits not showing until you scrub, fixed cosmetics in the recent list not being clickable, fixed unreadable presets file getting wiped"
 	type = STABLE
 	modLoaders.add("fabric")
 

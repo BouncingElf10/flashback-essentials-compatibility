@@ -207,11 +207,11 @@ public final class EmoteScrub {
 		float length = state.getAnimation().getAnimationLength();
 
 		if (state.getAnimation().getLoop() == AnimationFile.Loop.True && length > 0.0F) {
-			state.setEffectLoops$cosmetics((int) (animTimeSeconds / length));
-			state.setLastEffectTime$cosmetics(animTimeSeconds % length);
+			state.setEffectLoops$Essential_cosmetics((int) (animTimeSeconds / length));
+			state.setLastEffectTime$Essential_cosmetics(animTimeSeconds % length);
 		} else {
-			state.setEffectLoops$cosmetics(0);
-			state.setLastEffectTime$cosmetics(animTimeSeconds);
+			state.setEffectLoops$Essential_cosmetics(0);
+			state.setLastEffectTime$Essential_cosmetics(animTimeSeconds);
 		}
 	}
 

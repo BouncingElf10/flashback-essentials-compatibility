@@ -2,6 +2,8 @@ package com.boundingelf10.fec.mixin;
 
 import com.boundingelf10.fec.cosmetics.CosmeticsPipeline;
 import com.boundingelf10.fec.emotes.EmoteTimeline;
+import com.boundingelf10.fec.ui.TimelineBar;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.moulberry.flashback.keyframe.handler.KeyframeHandler;
 import com.moulberry.flashback.keyframe.handler.MinecraftKeyframeHandler;
 import com.moulberry.flashback.state.EditorState;
@@ -48,5 +50,16 @@ public class MixinEditorState {
 		} catch (NoSuchMethodException e) {
 			return false;
 		}
+	}
+
+	@Inject(method = "markDirty", at = @At("HEAD"))
+	private void fec$reapplyEmotesAfterEdit(CallbackInfo ci) {
+		EmoteTimeline.reapply();
+	}
+
+	// an open-ended bar would push the end of the export range out to about a billion ticks
+	@ModifyExpressionValue(method = "getFirstAndLastTicksInTracks", at = @At(value = "INVOKE", target = "Lcom/moulberry/flashback/keyframe/Keyframe;getCustomWidthInTicks()F"), require = 0)
+	private float fec$ignoreOpenEndedWidth(float width) {
+		return width == TimelineBar.OPEN_ENDED ? -1.0F : width;
 	}
 }
