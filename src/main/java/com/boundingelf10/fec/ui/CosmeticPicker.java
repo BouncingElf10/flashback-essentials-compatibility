@@ -170,9 +170,13 @@ public final class CosmeticPicker {
 
 		ImGuiHelper.separatorWithText("Recent");
 
+		ImGui.pushID("fecRecent");
+
 		for (Cosmetic cosmetic : found) {
 			renderEntry(cosmetic, selectedId, slot, Set.of(), sink);
 		}
+
+		ImGui.popID();
 	}
 
 	private static void renderByCategory(List<Cosmetic> options, @Nullable String selectedId, CosmeticSlot slot, Sink sink) {

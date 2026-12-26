@@ -44,7 +44,7 @@ public final class EmoteTimeline {
 
 	private static ClientPacketListener lastConnection = null;
 	private static int lastTick = -1;
-	private static float lastAppliedTick = Float.NaN;
+	private static float lastPlayheadTick = Float.NaN;
 	private static boolean warned = false;
 	private static boolean warnedHolding = false;
 
@@ -76,7 +76,7 @@ public final class EmoteTimeline {
 
 	private static void reset() {
 		FORCED.clear();
-		lastAppliedTick = Float.NaN;
+		lastPlayheadTick = Float.NaN;
 		EmoteScrub.forget();
 		lastTick = -1;
 	}
@@ -87,8 +87,6 @@ public final class EmoteTimeline {
 		if (connection == null || !Flashback.isInReplay()) {
 			return;
 		}
-
-		lastAppliedTick = tick;
 
 		try {
 			int currentTick = (int) tick;
@@ -179,24 +177,28 @@ public final class EmoteTimeline {
 		}
 	}
 
+	public static void reapply() {
+		lastPlayheadTick = Float.NaN;
+	}
+
 	private static void followPlayhead() {
 		ReplayServer replayServer = Flashback.getReplayServer();
 
-		if (replayServer == null) {
+		EditorState editorState = EditorStateManager.getCurrent();
+
+		// an export applies its own fractional ticks
+		if (replayServer == null || editorState == null || Flashback.isExporting()) {
 			return;
 		}
 
 		float tick = (float) replayServer.getPartialReplayTick();
 
-		if (tick == lastAppliedTick) {
+		if (tick == lastPlayheadTick) {
 			return;
 		}
 
-		EditorState editorState = EditorStateManager.getCurrent();
-
-		if (editorState != null) {
-			apply(editorState, tick, 0L);
-		}
+		lastPlayheadTick = tick;
+		apply(editorState, tick, 0L);
 	}
 
 	private static void rebuild(List<UUID> players) {
